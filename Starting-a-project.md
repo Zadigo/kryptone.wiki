@@ -26,3 +26,9 @@ from kryptone.base import BaseCrawler
 class MyWebscrapper(BaseCrawler):
     start_url = 'http://example.com'
 ```
+
+### Page actions
+
+Once the spider visits a page, two types of actions can be performed on the page: `post_visit_actions` and `run_actions`.
+
+`post_visit_actions` are actions performed just after the spider has visited a page. For instance, say you need to click on cookie consent screen immediately after visiting a page, you could do the following.
