@@ -1,0 +1,1 @@
+Kryptone is a web scapper dedicated to marketers and wrapped around the Selenium library
