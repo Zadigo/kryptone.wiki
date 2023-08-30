@@ -15,3 +15,14 @@ The easiest way to use Kryptone is by starting a project through `python -m kryt
 ```
 
 Projects are self contained in order to efficiently separate each crawling methods. Though a project can contain multiple spiders, it is advised to regroup your spiders by theme in order to organize the massive amount of data that could be collected through one or multiple runs.
+
+### Crawling a website
+
+You need to define an entrypoint from which the spider will start gathering urls. Once the urls added to urls to visit, the spider will move to the next page after the wait time completed.
+
+```python
+from kryptone.base import BaseCrawler
+
+class MyWebscrapper(BaseCrawler):
+    start_url = 'http://example.com'
+```
