@@ -1,4 +1,4 @@
-The easiest way to use Kryptone is by starting a project through `python -m krytpone start_project`. You can read the hiearchy of a project below.
+The easiest way to use Kryptone is by starting a project through `python -m krytpone start_project my_project_name`. You can read the hiearchy of a project below.
 
 ```bash
 ├── project
