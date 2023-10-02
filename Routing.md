@@ -5,7 +5,7 @@ Based on certain identified paths of a website, you might want to direct to a sp
 ```python
 from kryptone.routing import Router
 
-class TestKiabi(SiteCrawler):
+class EcommerceCrawler(SiteCrawler):
     start_url = 'https://www.examplecom/'
 
     class Meta:
