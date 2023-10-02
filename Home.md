@@ -11,7 +11,6 @@ The easiest way to use Kryptone is by starting a project through `python -m kryt
 │   │   ├── /**/*.jpeg
 │   ├── cache.json
 │   ├── kryptone.log
-│   ├── automaters.py
 │   ├── manage.py
 │   ├── models.py
 │   ├── settings.py
