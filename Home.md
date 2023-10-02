@@ -24,7 +24,7 @@ Projects are self contained in order to efficiently separate each crawling metho
 You need to define an entrypoint from which the spider will start gathering urls. Once the urls added to urls to visit, the spider will move to the next page after the wait time completed.
 
 ```python
-from kryptone.base import BaseCrawler
+from kryptone.base import SiteCrawler
 
 class MyWebscrapper(BaseCrawler):
     start_url = 'http://example.com'
@@ -55,7 +55,7 @@ class MyWebscrapper(BaseCrawler):
 These actions are executed once all urls are gathered on the page and before the robot is ready to move to a different one. It will execute logic within this method on every page.
 
 ```python
-from kryptone.base import BaseCrawler
+from kryptone.base import SiteCrawler
 
 class MyWebscrapper(BaseCrawler):
     start_url = 'http://example.com'
