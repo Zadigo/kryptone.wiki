@@ -9,7 +9,6 @@ class EcommerceCrawler(SiteCrawler):
     start_url = 'https://www.examplecom/'
 
     class Meta:
-        # start_urls = URLGenerator()
         router = Router([
             route('route1', regex=r'femme\_\d+$'),
             route('route2', regex=r'[a-z\-]+\_[A-Z\d+]+$')
