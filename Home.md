@@ -20,7 +20,7 @@ The easiest way to use Kryptone is by starting a project through `python -m kryt
 
 Projects are self contained in order to efficiently separate each crawling methods. Though a project can contain multiple spiders, it is advised to regroup your spiders by theme in order to organize the massive amount of data that could be collected through one or multiple runs.
 
-### Crawling a website
+## Crawling a website
 
 You need to define an entrypoint from which the spider will start gathering urls. Once the urls added to urls to visit, the spider will move to the next page after the wait time completed.
 
@@ -51,7 +51,7 @@ class MyWebscrapper(BaseCrawler):
         self.click_consent_button(element_id='button')
 ```
 
-#### User actions
+#### User defined actions
 
 These actions are executed once all urls are gathered on the page and before the robot is ready to move to a different one. It will execute logic within this method on every page.
 
