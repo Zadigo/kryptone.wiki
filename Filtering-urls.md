@@ -2,10 +2,10 @@ Urls gathered on the page can be filtered. This process is executed just before 
 
 This is very useful in situations where we want to ignore certain pages that would be useless for crawling. Filtereing urls is done with `URLPassesTest` and `UrlPassesRegexTest`.
 
-For instance , let's say we want to avoid any url that contains `/shirts/`:
+For instance , let's say we want to avoid any url that contains `/shirts/`. We can either use the `path` parameter:
 
 ```python
-from kryptone.base import BaseCrawler
+from kryptone.base import SiteCrawler
 from kryptone.utils.urls import URLPassesTest
 
 class MyScrapper(BaseCrawler):
@@ -19,8 +19,10 @@ class MyScrapper(BaseCrawler):
         ]
 ```
 
+Or, for more complex paths use regex:
+
 ```python
-from kryptone.base import BaseCrawler
+from kryptone.base import SiteCrawler
 from kryptone.utils.urls import URLPassesTest
 
 class MyScrapper(BaseCrawler):
