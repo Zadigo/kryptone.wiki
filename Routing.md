@@ -3,6 +3,7 @@ Based on certain identified paths of a website, you might want to direct to a sp
 ## Defining a Router
 
 ```python
+from kryptone.base import SiteCrawler
 from kryptone.routing import Router
 
 class EcommerceCrawler(SiteCrawler):
