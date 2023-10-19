@@ -51,3 +51,12 @@ Sends a request to the url (using `requests.Request`) and returns the status
 ## Compare
 
 Compares two url instances e.g. `URL('http://example.com').compare(URL('http://example.com/1')`
+
+## Capture
+
+Capture a specific section of an url
+
+```python
+url = URL('http://example.com/1')
+url.capture(r'\d+')
+```
