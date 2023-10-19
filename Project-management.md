@@ -48,6 +48,6 @@ This command will start the spider specified within the project
 
 This command will test the integrity of a project by running all the specified checks
 
-## Test project
+## Test run
 
 This command will both test the integrity of a project by running all the specified checks and all validity of the user actions specified in `run_actions`
