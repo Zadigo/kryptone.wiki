@@ -1,29 +1,30 @@
 Urls gathered on the page can be filtered. This process is executed just before they are added to `urls_to_visit` container.
 
-This is very useful in situations where we want to ignore certain pages that would be useless for crawling. Filtereing urls is done with `URLPassesTest` and `UrlPassesRegexTest`.
+This is very useful in situations where we want to ignore certain pages that would be useless for crawling or ignore specific sections of the page where we do not want to gather urls. Filtereing urls is done with `URLIgnoreTest` and `URLIgnoreRegexTest` through the `Meta` option `url_ignore_tests`.
 
 For instance , let's say we want to avoid any url that contains `/shirts/`. We can either use the `path` parameter:
 
 ```python
 from kryptone.base import SiteCrawler
-from kryptone.utils.urls import URLPassesTest
+from kryptone.utils.urls import URLIgnoreTest
 
 class MyScrapper(BaseCrawler):
     start_url = 'http://example.com'
     
     class Meta:
-        url_passes_tests = [
-            URLPassesTest('base_pages', paths=[
+        url_ignore_tests= [
+            URLIgnoreTest('base_pages', paths=[
                 '/shirts/'
             ])
         ]
 ```
+The list of strings within this option should be sections of a path that will be matched to one or many of the provided elements to ignore.
 
-Or, for more complex paths use regex:
+For more complex path matching, use `URLIgnoreRegexTest`:
 
 ```python
 from kryptone.base import SiteCrawler
-from kryptone.utils.urls import URLPassesTest
+from kryptone.utils.urls import URLIgnoreRegexTest
 
 class MyScrapper(BaseCrawler):
     start_url = 'http://example.com'
