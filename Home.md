@@ -89,3 +89,7 @@ class MyWebscrapper(BaseCrawler):
         # Do something here
         pass
 ```
+
+### Conditional page actions
+
+Conditional page actions can be run using the `current_url` which is an instance of `kryptone.utils.URL`. See [utilities](http://example.com).
