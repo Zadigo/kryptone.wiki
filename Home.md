@@ -2,7 +2,7 @@ Kryptone is a web scapper dedicated to marketers and wrapped around the Selenium
 
 ## Starting a project
 
-The easiest way to use Kryptone is by starting a project through `python -m krytpone start_project my_project_name`. You can read the hiearchy of a project below.
+The easiest way to use Kryptone is by starting a project through `python -m kryptone start_project my_project_name`. You can read the hierarchy of a base project below.
 
 ```bash
 ├── project
