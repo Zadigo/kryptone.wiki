@@ -21,14 +21,39 @@ Projects are self contained in order to efficiently separate each crawling metho
 
 ## Crawling a website
 
-You need to define an entrypoint from which the spider will start gathering urls. Once the urls added to urls to visit, the spider will move to the next page after the wait time completed.
+You need to define an entry-point from which the spider will start gathering urls. Once the urls added to the urls to visit, it will move to the next page after the waiting time has completed.
+
+There are three different ways to provide a starting url to the spider. The first method is using `start_url`:
 
 ```python
 from kryptone.base import SiteCrawler
 
-class MyWebscrapper(BaseCrawler):
+class MyWebscrapper(SiteCrawler):
     start_url = 'http://example.com'
 ```
+
+The second method is using the `Meta.start_urls` without a file:
+
+```python
+from kryptone.base import SiteCrawler
+
+class MyWebscrapper(SiteCrawler):
+    class Meta:
+        start_urls = ['http://example.com']
+```
+
+And the final method is using a file loader:
+
+```python
+from kryptone.base import SiteCrawler
+from kryptone.utils.file_readers import LoadStartUrls
+
+class MyWebscrapper(SiteCrawler):
+    class Meta:
+        start_urls = LoadStartUrls()
+```
+
+By default, it expects a `start_urls.csv` file.
 
 ## Page actions
 
