@@ -7,7 +7,7 @@ For instance, let's say we wanted to restrict url discovery to only a very speci
 ```python
 from kryptone.base import SiteCrawler
 
-class MyScrapper(BaseCrawler):
+class MyScrapper(SiteCrawler):
     start_url = 'http://example.com'
     
     class Meta:
