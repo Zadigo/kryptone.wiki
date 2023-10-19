@@ -92,4 +92,4 @@ class MyWebscrapper(BaseCrawler):
 
 ### Conditional page actions
 
-Conditional page actions can be run using the `current_url` which is an instance of `kryptone.utils.URL`. See [utilities](http://example.com).
+Conditional page actions can be run using the `current_url` which is an instance of `kryptone.utils.URL`. See [utilities](https://github.com/Zadigo/kryptone/wiki/Utilities#url).
