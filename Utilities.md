@@ -11,3 +11,43 @@ Checks if the url is a path e.g.g starts with `/`
 ### Is valid
 
 Checks if the url is valid e.g. starts with _http_ or _https_
+
+### Has fragment
+
+Checks if the url has a fragment e.g. _http://example.com#fashion_
+
+### Is file
+
+Checks if the url points to a file
+
+### As path
+
+Returns the url as `pathlib.Path`
+
+### Get extension
+
+Return the extension part of the url e.g. _.jpeg_ of _http://example.com/image.jpeg_
+
+### Url stem
+
+Return the stem of the url e.g.  _image.jpeg_ of _http://example.com/image.jpeg_
+
+### Url stem
+
+Cheks if the url uses _https_
+
+### Create
+
+Creates a new url instance
+
+### Is same domain
+
+Check if two url instances uses the same domain
+
+### Get status
+
+Sends a request to the url (using `requests.Request`) and returns the status
+
+### Compare
+
+Compares two url instances e.g. `URL('http://example.com').compare(URL('http://example.com/1')`
