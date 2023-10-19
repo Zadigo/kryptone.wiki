@@ -2,6 +2,8 @@ Urls gathered on the page can be filtered. This process is executed just before 
 
 This is very useful in situations where we want to ignore certain pages that would be useless for crawling or ignore specific sections of the page where we do not want to gather urls. Filtereing urls is done with `URLIgnoreTest` and `URLIgnoreRegexTest` through the `Meta` option `url_ignore_tests`.
 
+## URLIgnoreTest
+
 For instance , let's say we want to avoid any url that contains `/shirts/`. We can either use the `path` parameter:
 
 ```python
@@ -19,6 +21,8 @@ class MyScrapper(BaseCrawler):
         ]
 ```
 The list of strings within this option should be sections of a path that will be matched to one or many of the provided elements to ignore.
+
+## URLIgnoreRegexTest
 
 For more complex path matching, use `URLIgnoreRegexTest`:
 
