@@ -1,6 +1,6 @@
 This page will discuss all the scraping utilities that Kryptone offers.
 
-## URL
+# URL
 
 The `URL` class transforms a simple url string in order to add various attributes to facilitate web scraping.
 
