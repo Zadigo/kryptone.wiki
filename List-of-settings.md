@@ -4,19 +4,15 @@ You can specify a wait time for which the web scrapper is supposed to wait until
 
 __PROJECT_PATH__
 
-Determines the absolute path the local project
-
-__SPIDERS__
-
-Lists the spiders to run for the project
+Determines the absolute path to the local project
 
 __WEBDRIVER__
 
-The browser's name to use for crawling pages
+The browser's name to use for crawling pages. Default is `Chrome`
 
 __MEDIA_FOLDER__
 
-The name of the media folder to use
+The name of the media folder to use for storing images, screenshots or other data files
 
 __WAIT_TIME__
 
@@ -32,9 +28,11 @@ The name of the cache file to use for storing visited urls and urls to visit
 
 __ACTIVE_STORAGE_BACKENDS__
 
+The list of additional backends to use for saving data: urls to vists, list of seen urls, visited urls
 
 __STORAGE_BACKENDS__
 
+List of backends settings to establish connections
 
 __EMAIL_HOST__
 
@@ -57,3 +55,23 @@ __DEFAULT_FROM_EMAIL__
 __WEBSITE_LANGUAGE__
 
 The language the of the visited website
+
+__HEADLESS__
+
+Whether to launch the browser in headless mode
+
+__LOAD_IMAGES__
+
+Whether to load images
+
+__LOAD_JS__
+
+Whether to load JS scripts
+
+__USE_PROXY_ADDRESS__
+
+Tells Selenium to use a proxy address
+
+__PROXY_IP_ADDRESS__
+
+The IP of the proxy address to use
