@@ -10,7 +10,7 @@ For instance , let's say we want to avoid any url that contains `/shirts/`. We c
 from kryptone.base import SiteCrawler
 from kryptone.utils.urls import URLIgnoreTest
 
-class MyScrapper(BaseCrawler):
+class MyScrapper(SiteCrawler):
     start_url = 'http://example.com'
     
     class Meta:
@@ -30,7 +30,7 @@ For more complex path matching, use `URLIgnoreRegexTest`:
 from kryptone.base import SiteCrawler
 from kryptone.utils.urls import URLIgnoreRegexTest
 
-class MyScrapper(BaseCrawler):
+class MyScrapper(SiteCrawler):
     start_url = 'http://example.com'
     
     class Meta:
