@@ -1,8 +1,12 @@
+The web spider can be used in two different ways using the `crawl` option in the `Meta` option class.
+
 ### Web crawling
 
-The spider starts from an initial page and gathers all the urls. Each url is added in the `urls_to_visit` container.
+The spider starts from an initial page using the value provided in `start_url` and gathers all the urls. Each url is added to the `urls_to_visit` container and then processed on each iteration. When a page is successfully visited, the url is added to the `visited_urls` container.
 
-It then repeats the process until the first container is emptied. When a page is successfully visited, the url is added to the `visited_urls` container.
+Finally every url that was seen on the website will be saved in `list_of_seen_urls`.
+
+If `start_url` was not provided, the first url given in `Meta.start_urls` will be be used.
 
 ### Page automation
 
