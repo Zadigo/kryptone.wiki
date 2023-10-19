@@ -60,3 +60,14 @@ Capture a specific section of an url
 url = URL('http://example.com/1')
 url.capture(r'\d+')
 ```
+
+## Test url
+
+Test if a section of the whole url passes the given test
+
+```python
+url = URL('http://example.com/1')
+url.capture(r'\d+')
+
+> True
+```
