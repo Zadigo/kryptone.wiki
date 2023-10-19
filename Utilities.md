@@ -71,3 +71,34 @@ url.capture(r'\d+')
 
 > True
 ```
+
+## Test url
+
+Test if a section of the url path __alone__ passes the given test
+
+```python
+url = URL('http://example.com/1')
+url.capture(r'\d+')
+
+> True
+```
+
+## Decompose path
+
+Decompose the url path
+
+```python
+url = URL('http://example.com/products/1')
+url.decompose()
+
+> ['products', '1']
+```
+
+Certain elements can also be excluded:
+
+```python
+url = URL('http://example.com/products/1')
+url.decompose(exclude=['products'])
+
+> ['1']
+```
