@@ -38,3 +38,17 @@ class MyScrapper(SiteCrawler):
             UrlPassesRegexTest('base_pages', regex=r'^\/shirts\/')
         ]
 ```
+
+## Url gather ignore tests
+
+Another way of modifying the crawling technique of your spider is to specify pages on which the spider should not gather urls. For example, let's say we want to prevent the spider from gathering urls on `http://example.com/product-1` pages :
+
+```python
+class MyScrapper(SiteCrawler):
+    start_url = 'http://example.com'
+    
+    class Meta:
+        url_gather_ignore_tests = [
+            'product\-\d+'
+        ]
+```
