@@ -14,7 +14,7 @@ class MyScrapper(SiteCrawler):
     start_url = 'http://example.com'
     
     class Meta:
-        url_ignore_tests= [
+        url_ignore_tests = [
             URLIgnoreTest('base_pages', paths=[
                 '/shirts/'
             ])
@@ -34,8 +34,8 @@ class MyScrapper(SiteCrawler):
     start_url = 'http://example.com'
     
     class Meta:
-        url_passes_tests = [
-            UrlPassesRegexTest('base_pages', regex=r'^\/shirts\/')
+        url_ignore_tests = [
+            URLIgnoreRegexTest('base_pages', regex=r'^\/shirts\/')
         ]
 ```
 
