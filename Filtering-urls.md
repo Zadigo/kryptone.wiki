@@ -1,6 +1,6 @@
-Urls gathered on the page can be filtered. This process is executed just before they are added to `urls_to_visit` container.
+Urls gathered on the page can be filtered. This process is executed just before they are added to the `urls_to_visit` container.
 
-This is very useful in situations where we want to ignore certain pages that would be useless for crawling or ignore specific sections of the page where we do not want to gather urls. Filtereing urls is done with `URLIgnoreTest` and `URLIgnoreRegexTest` through the `Meta` option `url_ignore_tests`.
+This is very useful in situations where we want to ignore certain pages that would be useless for crawling or ignore specific sections of the page where we do not want to gather urls. Filtering urls is done with `URLIgnoreTest` and `URLIgnoreRegexTest` through the `Meta` option `url_ignore_tests` which accepts a list.
 
 ## URLIgnoreTest
 
@@ -41,7 +41,7 @@ class MyScrapper(SiteCrawler):
 
 ## Url gather ignore tests
 
-Another way of modifying the crawling technique of your spider is to specify pages on which the spider should not gather urls. For example, let's say we want to prevent the spider from gathering urls on `http://example.com/product-1` pages :
+Another way of modifying the crawling technique of your spider is to specify pages on which the spider never try to gather urls. For example, let's say we want to prevent the spider from gathering urls on `http://example.com/product-1` pages. By implementing a regex, the spider will ignore url gathering on pages that end with `product-1` or `product-2` : 
 
 ```python
 class MyScrapper(SiteCrawler):
