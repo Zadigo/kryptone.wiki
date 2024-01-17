@@ -55,4 +55,16 @@ class MyScrapper(SiteCrawler):
 
 ## Url rule tests
 
-While the methods above are great if you actually know the urls to visit, on websites that have multiple pages, this might not be very optimal. Using `url_rule_tests`, you can indicate to the spider to ONLY keep urls that match the regex patterns.
+While the methods above are great if you actually know the urls you do not want to visit, on websites that have thousands of pages, this might not be very optimal. Using `url_rule_tests`, you can indicate to the spider to ONLY keep urls that match the regex patterns.
+
+```python
+class MyScrapper(SiteCrawler):
+    start_url = 'http://example.com'
+    
+    class Meta:
+        url_rule_tests = [
+            'product\-\d+'
+        ]
+```
+
+In the above example, only urls that match `product-1` or `product-2` will be added to the urls to visit.
