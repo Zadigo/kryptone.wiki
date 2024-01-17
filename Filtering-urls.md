@@ -52,3 +52,7 @@ class MyScrapper(SiteCrawler):
             'product\-\d+'
         ]
 ```
+
+## Url rule tests
+
+While the methods above are great if you actually know the urls to visit, on websites that have multiple pages, this might not be very optimal. Using `url_rule_tests`, you can indicate to the spider to ONLY keep urls that match the regex patterns.
