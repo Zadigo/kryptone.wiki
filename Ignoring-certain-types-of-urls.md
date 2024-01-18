@@ -17,6 +17,6 @@ class MyScrapper(SiteCrawler):
 
 ```
 
-In this specific case, only the urls present in `row products-list` class attribute will be gathered.
+In this specific case, only the urls within the HTML tag with the class of `row products-list` will be considered by the spider.
 
 **IMPORTANT** If the section was not found, the default habit of getting all the urls on the page will be used.
