@@ -49,7 +49,7 @@ In the above example, any URL with `/shirts/` in its path will be excluded from 
 
 ## URLIgnoreRegexTest
 
-For more complex path matching, use `URLIgnoreRegexTest`:
+For more complex path matching requirements, the `URLIgnoreRegexTest` class offers a flexible solution. Suppose we need to exclude URLs matching a specific regex pattern, such as those starting with `/shirts/`. We can achieve this using the regex parameter:
 
 ```python
 from kryptone.base import SiteCrawler
@@ -64,9 +64,13 @@ class MyScrapper(SiteCrawler):
         ]
 ```
 
-## Url gather ignore tests
+In this example, any URL matching the regex pattern `^\/shirts\/` will be excluded from the crawl. The regex parameter allows you to define custom regular expressions to precisely target URLs for exclusion.
 
-Another way of modifying the crawling technique of your spider is to specify pages on which the spider never try to gather urls. For example, let's say we want to prevent the spider from gathering urls on `http://example.com/product-1` pages. By implementing a regex, the spider will ignore url gathering on pages that end with `product-1` or `product-2` : 
+## Controlling URL Gathering with `url_gather_ignore_tests`
+
+In addition to filtering URLs for traversal, you can instruct the spider to refrain from gathering URLs on specific pages.
+
+This capability allows for targeted exclusion of URLs from the crawling process. For instance, suppose we aim to prevent URL gathering on pages such as `http://example.com/product-1`. By implementing a regex pattern, the spider will disregard URL gathering on pages ending with `product-1` or `product-2`:
 
 ```python
 class MyScrapper(SiteCrawler):
