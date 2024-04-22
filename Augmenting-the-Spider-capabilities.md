@@ -6,3 +6,21 @@ __Functionality Overview:__
 
 * __Product Data Management:__ Easily add, save, and bulk-handle product data obtained during crawling. Manage individual products, handle duplicates, and efficiently process product images.
 * __Product Page Identification:__ Identify and capture product pages using specific HTML element IDs or classes. This feature allows for targeted analysis and screenshot capture of product-related content.
+
+`add_product(data, collection_id_regex=None, avoid_duplicates=False, duplicate_key='id_or_reference')`
+Add products to the internal list of product containers, facilitating easy management and processing of product data.
+
+`save_product(data, collection_id_regex=None, avoid_duplicates=False, duplicate_key='id_or_reference')`
+Save single product data to a JSON file in the project's media folder for data persistence and future retrieval
+
+`bulk_add_products(data, collection_id_regex=None)`
+Add multiple products to the internal list of product containers in bulk, streamlining the handling of large datasets
+
+`bulk_save_products(data=None, collection_id_regex=None)`
+Save multiple products at once to the underlying container or a specified JSON file, enhancing efficiency in data storage and management
+
+`save_images(product, path, filename=None, download_first=False)`
+Asynchronously save product images to the project's media folder for efficient image management and retrieval
+
+`capture_product_page(current_url, , product=None, element_class=None, element_id=None, prefix=None, force=False)`
+Identify and capture product pages based on specified HTML element IDs or classes, facilitating focused analysis and screenshot capture for further review.
