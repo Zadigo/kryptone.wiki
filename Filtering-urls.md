@@ -18,6 +18,14 @@ class MyWebScraper(SiteCrawler):
         ]
 ```
 
+In this example, URLs containing "/example" in their path or numeric segments are filtered out, as specified by the defined rules.
+
+URL filtering enhances the precision and efficiency of web crawls, empowering you to extract targeted data while minimizing extraneous traversal by:
+
+* Focusing you crawling session on relevant content
+* Improving efficiency by excluding unnecessary pages
+* Providing flexibility to tailor crawling behavior based on specific requirements
+
 ## URLIgnoreTest
 
 For instance , let's say we want to avoid any url that contains `/shirts/`. We can either use the `path` parameter:
