@@ -66,7 +66,7 @@ class MyScrapper(SiteCrawler):
 
 In this example, any URL matching the regex pattern `^\/shirts\/` will be excluded from the crawl. The regex parameter allows you to define custom regular expressions to precisely target URLs for exclusion.
 
-## Controlling URL Gathering with `url_gather_ignore_tests`
+## Targeted URL Exclusion with URL Ignore Tests
 
 In addition to filtering URLs for traversal, you can instruct the spider to refrain from gathering URLs on specific pages.
 
@@ -82,9 +82,9 @@ class MyScrapper(SiteCrawler):
         ]
 ```
 
-## Url rule tests
+## Selective URL inclusion with URL Rule Tests
 
-While the methods above are great if you actually know the urls you do not want to visit, on websites that have thousands of pages, this might not be very optimal. Using `url_rule_tests`, you can indicate to the spider to ONLY keep urls that match the regex patterns.
+In scenarios where identifying specific URLs to exclude is impractical, the url_rule_tests feature provides a more flexible approach. By specifying regex patterns, users can instruct the spider to include only URLs that match these patterns in the list of URLs to visit. This method is particularly useful on websites with extensive page counts where manual exclusion of URLs is challenging.
 
 ```python
 class MyScrapper(SiteCrawler):
@@ -96,4 +96,4 @@ class MyScrapper(SiteCrawler):
         ]
 ```
 
-In the above example, only urls that match `product-1` or `product-2` will be added to the urls to visit.
+In the above example, only URLs matching the patterns specified in the `url_rule_tests` list, such as those ending with `product-1` or `product-2`, will be added to the list of URLs to visit. This approach streamlines the URL selection process, focusing the spider's efforts on relevant pages based on user-defined criteria.
