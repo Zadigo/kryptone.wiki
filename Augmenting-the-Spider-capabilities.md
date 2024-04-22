@@ -7,6 +7,36 @@ __Functionality Overview:__
 * __Product Data Management:__ Easily add, save, and bulk-handle product data obtained during crawling. Manage individual products, handle duplicates, and efficiently process product images.
 * __Product Page Identification:__ Identify and capture product pages using specific HTML element IDs or classes. This feature allows for targeted analysis and screenshot capture of product-related content.
 
+### How to use
+
+The mixin requires the implementation of a default model to structure and store product data obtained during web crawling. This default model, which is a Python dataclass, serves as the blueprint for organizing essential product attributes and facilitating efficient data handling within the mixin.
+
+When using the Product model with the EcommerceMixin, ensure that your model subclasses the BaseModel class. This base class provides essential functionality for your models, such as field access, URL parsing, and serialization to JSON or CSV formats. Here's how to define your Product model:
+
+```python
+from kryptone.db.models import BaseModel
+
+@dataclasses.dataclass
+class Product(BaseModel):
+    name: str
+    id_or_reference: str
+    price: float
+    url: str
+    date: str
+    images: list = dataclasses.field(default_factory=list)
+
+```
+The default fields for your model should be:
+
+*__name:__ Represents the name or title of the product.
+*__id_or_reference:__ Specifies a unique identifier or reference code associated with the product.
+*__price:__ Indicates the price of the product, typically in a numerical format (e.g., float).
+*__url:__ Stores the URL of the product page for reference and easy navigation.
+*__date:__ Records the date and time when the product data was retrieved or processed.
+*__images:__ Stores a list of image URLs associated with the product, facilitating image retrieval and display.
+
+### Function description
+
 ```python
 add_product(data, collection_id_regex=None, avoid_duplicates=False, duplicate_key='id_or_reference')
 ````
