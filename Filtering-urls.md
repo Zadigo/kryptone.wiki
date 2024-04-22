@@ -6,6 +6,18 @@ __Implementation__
 
 The filtering mechanism is integrated into the spider's configuration via the `Meta` option `url_ignore_tests`, which accepts a list of filtering rules. These rules, defined using instances of `URLIgnoreTest` or `URLIgnoreRegexTest`, specify criteria for URLs to be excluded from further traversal.
 
+```python
+from kryptone.base import SiteCrawler
+from kryptone.utils.url_filters import URLIgnoreTest, URLIgnoreRegexTest
+
+class MyWebScraper(SiteCrawler):
+    class Meta:
+        url_ignore_tests = [
+            URLIgnoreTest(name="Ignore Example Pages", paths=["/example"]),
+            URLIgnoreRegexTest(name="Ignore Numbers", regex=r"\/\d+")
+        ]
+```
+
 ## URLIgnoreTest
 
 For instance , let's say we want to avoid any url that contains `/shirts/`. We can either use the `path` parameter:
