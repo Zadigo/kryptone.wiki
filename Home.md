@@ -57,13 +57,11 @@ By default, it expects a `start_urls.csv` file.
 
 ## Page actions
 
-Once the spider visits a page, two types of actions can be performed on the page: `post_visit_actions` and `run_actions`.
+Once the spider visits a page, two types of actions can be performed: `post_navigation_actions`, `before_next_page_actions` and `current_page_actions`.
 
-`post_visit_actions` are actions performed just after the spider has visited a page. For instance, say you need to click on cookie consent screen immediately after visiting a page, you could do the following.
+### Post navigation actions
 
-### Post visit actions
-
-A post visit action is an action that is executed immediately after the robot has visited a specific page. For instance, clicking a cookie consent button on a banner can be considered a post visit action.
+A post navigation action is an action that is executed immediately after the robot has visited a specific page. For instance, clicking a cookie consent button on a banner can be considered a post navigation action.
 
 ```python
 from kryptone.base import BaseCrawler
@@ -71,13 +69,18 @@ from kryptone.base import BaseCrawler
 class MyWebscrapper(BaseCrawler):
     start_url = 'http://example.com'
 
-    def post_visit_actions(self, **kwargs):
+    def post_navigation_actions(self, **kwargs):
         self.click_consent_button(element_id='button')
 ```
 
-### User defined actions
+### Before next page actions
 
-These actions are executed once all urls are gathered on the page and before the robot is ready to move to a different one. It will execute logic within this method on every page.
+A before next page action is an action that is executed before the spider leaves the current page to move to the next one.
+
+
+### Current page actions
+
+These actions are executed on the current page. It will execute logic within this method for every visited page.
 
 ```python
 from kryptone.base import SiteCrawler
@@ -85,7 +88,7 @@ from kryptone.base import SiteCrawler
 class MyWebscrapper(BaseCrawler):
     start_url = 'http://example.com'
 
-    def run_actions(self, current_url, **kwargs):
+    def current_page_actions(self, current_url, **kwargs):
         # Do something here
         pass
 ```
