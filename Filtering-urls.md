@@ -1,6 +1,10 @@
-Urls gathered on the page can be filtered. This process is executed just before they are added to the `urls_to_visit` container.
+Before URLs are added to the urls_to_visit container, they can undergo a filtering process based on user-defined criteria. This step allows users to selectively exclude certain pages deemed irrelevant for crawling or disregard specific sections of a page from which URLs should not be gathered.
 
-This is very useful in situations where we want to ignore certain pages that would be useless for crawling or ignore specific sections of the page where we do not want to gather urls. Filtering urls is done with `URLIgnoreTest` and `URLIgnoreRegexTest` through the `Meta` option `url_ignore_tests` which accepts a list.
+URL filtering, facilitated by classes such as URLIgnoreTest and URLIgnoreRegexTest, offers a means to refine the scope of a web crawl, ensuring that only pertinent URLs are considered for traversal.
+
+__Implementation__
+
+The filtering mechanism is integrated into the spider's configuration via the Meta option url_ignore_tests, which accepts a list of filtering rules. These rules, defined using instances of URLIgnoreTest or URLIgnoreRegexTest, specify criteria for URLs to be excluded from further traversal.
 
 ## URLIgnoreTest
 
