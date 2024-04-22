@@ -8,7 +8,7 @@ The filtering mechanism is integrated into the spider's configuration via the `M
 
 ```python
 from kryptone.base import SiteCrawler
-from kryptone.utils.url_filters import URLIgnoreTest, URLIgnoreRegexTest
+from kryptone.utils.urls import URLIgnoreTest, URLIgnoreRegexTest
 
 class MyWebScraper(SiteCrawler):
     class Meta:
