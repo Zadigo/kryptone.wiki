@@ -60,7 +60,27 @@ class MyWebscrapper(SiteCrawler):
 
 By default, `LoadStartUrls` expects a file named `start_urls.csv`.
 
-## Page actions
+## Pre-Crawl Setup
+
+The before_start method is a hook provided by the SiteCrawler class in the Kryptone framework. It is designed to execute preparatory steps just before the spider begins visiting a URL. Users can override this method in their custom spider classes to add their own preprocessing steps or to extend the functionality provided by the base class.
+
+To ensure that any necessary setup defined in the SiteCrawler base class is executed along with any additional logic added in the subclass, it's recommended to call super().before_start() within the overridden before_start method.
+
+Here's an example of how to override the before_start method in a custom spider class:
+
+```python
+from kryptone.base import SiteCrawler
+
+class MyWebScraper(SiteCrawler):
+    start_url = 'http://example.com'
+
+    def before_start(self):
+        # Perform custom preprocessing steps here
+        # Call super().before_start() to execute base class functionality
+        super().before_start()
+```
+
+## On-page actions
 
 Upon visiting a page, the spider can perform various actions.
 
@@ -77,6 +97,14 @@ class MyWebscrapper(BaseCrawler):
     def post_navigation_actions(self, **kwargs):
         self.click_consent_button(element_id='button')
 ```
+
+The before_start method is executed just before the spider initiates a request to visit a URL. It provides a convenient opportunity for users to perform any necessary setup or preprocessing tasks before the spider starts its crawling process.
+
+__Example Use Cases__
+* Logging: Initialize logging configuration before starting the crawl.
+* Custom Headers: Set custom HTTP headers for requests.
+* Authentication: Perform authentication or login actions before accessing restricted pages.
+* Environment Setup: Configure the environment or load necessary resources before crawling begins.
 
 ### Before next page actions
 
