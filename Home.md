@@ -1,8 +1,13 @@
-Kryptone is a web scapper dedicated to marketers and wrapped around the Selenium library.
+Kryptone is a web scraping framework designed for marketers, leveraging the Selenium library for efficient web crawling and data extraction.
 
-## Starting a project
+## Getting started
 
-The easiest way to use Kryptone is by starting a project through `python -m kryptone start_project my_project_name`. You can read the hierarchy of a base project below.
+To begin using Kryptone, initialize a new project with the following command:
+
+```python
+python -m kryptone start_project my_project_name
+```
+This command generates the following project structure:
 
 ```bash
 ├── project
@@ -17,7 +22,7 @@ The easiest way to use Kryptone is by starting a project through `python -m kryp
 │   └── spiders.py
 ```
 
-Projects are self contained in order to efficiently separate each crawling methods. Though a project can contain multiple spiders, it is advised to regroup your spiders by theme in order to organize the massive amount of data that could be collected through one or multiple runs.
+Projects are self-contained, allowing for the organization of spiders and data collection methods.
 
 ## Crawling a website
 
