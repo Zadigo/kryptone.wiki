@@ -28,7 +28,7 @@ URL filtering enhances the precision and efficiency of web crawls, empowering yo
 
 ## URLIgnoreTest
 
-For instance , let's say we want to avoid any url that contains `/shirts/`. We can either use the `path` parameter:
+The URLIgnoreTest class provides a straightforward means to filter out URLs based on specific path criteria. For example, suppose we wish to avoid any URL containing `/shirts/`. We can achieve this by utilizing the paths parameter:
 
 ```python
 from kryptone.base import SiteCrawler
@@ -44,7 +44,8 @@ class MyScrapper(SiteCrawler):
             ])
         ]
 ```
-The list of strings within this option should be sections of a path that will be matched to one or many of the provided elements to ignore.
+
+In the above example, any URL with `/shirts/` in its path will be excluded from further traversal. The paths parameter accepts a list of strings representing sections of a URL path to be matched for exclusion.
 
 ## URLIgnoreRegexTest
 
