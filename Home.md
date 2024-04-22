@@ -28,7 +28,7 @@ Projects are self-contained, allowing for the organization of spiders and data c
 
 To initiate a crawl, define an entry point URL from which the spider will begin gathering data. There are several methods for providing this URL:
 
-1. Using `start_url`:
+__Using `start_url`:__
 
 ```python
 from kryptone.base import SiteCrawler
