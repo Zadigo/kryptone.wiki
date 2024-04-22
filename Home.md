@@ -37,7 +37,7 @@ class MyWebscrapper(SiteCrawler):
     start_url = 'http://example.com'
 ```
 
-The second method is using the `Meta.start_urls` without a file:
+__Using Meta.start_urls without a file:__
 
 ```python
 from kryptone.base import SiteCrawler
@@ -47,7 +47,7 @@ class MyWebscrapper(SiteCrawler):
         start_urls = ['http://example.com']
 ```
 
-And the final method is using a file loader:
+__Using a file loader:__
 
 ```python
 from kryptone.base import SiteCrawler
@@ -58,15 +58,15 @@ class MyWebscrapper(SiteCrawler):
         start_urls = LoadStartUrls()
 ```
 
-By default, it expects a `start_urls.csv` file.
+By default, `LoadStartUrls` expects a file named `start_urls.csv`.
 
 ## Page actions
 
-Once the spider visits a page, two types of actions can be performed: `post_navigation_actions`, `before_next_page_actions` and `current_page_actions`.
+Upon visiting a page, the spider can perform various actions.
 
 ### Post navigation actions
 
-A post navigation action is an action that is executed immediately after the robot has visited a specific page. For instance, clicking a cookie consent button on a banner can be considered a post navigation action.
+These actions occur immediately after the spider visits a page. Examples include clicking a cookie consent button.
 
 ```python
 from kryptone.base import BaseCrawler
@@ -80,7 +80,7 @@ class MyWebscrapper(BaseCrawler):
 
 ### Before next page actions
 
-A before next page action is an action that is executed before the spider leaves the current page to move to the next one.
+Actions executed before navigating to the next page.
 
 
 ### Current page actions
