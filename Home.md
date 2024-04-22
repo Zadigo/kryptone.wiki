@@ -26,9 +26,9 @@ Projects are self-contained, allowing for the organization of spiders and data c
 
 ## Crawling a website
 
-You need to define an entry-point from which the spider will start gathering urls. Once the urls added to the urls to visit, it will move to the next page after the waiting time has completed.
+To initiate a crawl, define an entry point URL from which the spider will begin gathering data. There are several methods for providing this URL:
 
-There are three different ways to provide a starting url to the spider. The first method is using `start_url`:
+1. Using `start_url`:
 
 ```python
 from kryptone.base import SiteCrawler
