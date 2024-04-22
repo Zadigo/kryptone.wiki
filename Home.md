@@ -80,6 +80,14 @@ class MyWebScraper(SiteCrawler):
         super().before_start()
 ```
 
+The before_start method is executed just before the spider initiates a request to visit a URL. It provides a convenient opportunity for users to perform any necessary setup or preprocessing tasks before the spider starts its crawling process.
+
+__Example Use Cases__
+* Logging: Initialize logging configuration before starting the crawl.
+* Custom Headers: Set custom HTTP headers for requests.
+* Authentication: Perform authentication or login actions before accessing restricted pages.
+* Environment Setup: Configure the environment or load necessary resources before crawling begins.
+
 ## On-page actions
 
 Upon visiting a page, the spider can perform various actions.
@@ -97,14 +105,6 @@ class MyWebscrapper(BaseCrawler):
     def post_navigation_actions(self, **kwargs):
         self.click_consent_button(element_id='button')
 ```
-
-The before_start method is executed just before the spider initiates a request to visit a URL. It provides a convenient opportunity for users to perform any necessary setup or preprocessing tasks before the spider starts its crawling process.
-
-__Example Use Cases__
-* Logging: Initialize logging configuration before starting the crawl.
-* Custom Headers: Set custom HTTP headers for requests.
-* Authentication: Perform authentication or login actions before accessing restricted pages.
-* Environment Setup: Configure the environment or load necessary resources before crawling begins.
 
 ### Before next page actions
 
