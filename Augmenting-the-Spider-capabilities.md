@@ -8,6 +8,7 @@ __Functionality Overview:__
 * __Product Page Identification:__ Identify and capture product pages using specific HTML element IDs or classes. This feature allows for targeted analysis and screenshot capture of product-related content.
 
 __add_product(data, collection_id_regex=None, avoid_duplicates=False, duplicate_key='id_or_reference')__
+
 Add products to the internal list of product containers, facilitating easy management and processing of product data.
 
 `save_product(data, collection_id_regex=None, avoid_duplicates=False, duplicate_key='id_or_reference')`
