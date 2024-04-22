@@ -28,12 +28,12 @@ class Product(BaseModel):
 ```
 The default fields for your model should be:
 
-*__name:__ Represents the name or title of the product.
-*__id_or_reference:__ Specifies a unique identifier or reference code associated with the product.
-*__price:__ Indicates the price of the product, typically in a numerical format (e.g., float).
-*__url:__ Stores the URL of the product page for reference and easy navigation.
-*__date:__ Records the date and time when the product data was retrieved or processed.
-*__images:__ Stores a list of image URLs associated with the product, facilitating image retrieval and display.
+* __name:__ Represents the name or title of the product.
+* __id_or_reference:__ Specifies a unique identifier or reference code associated with the product.
+* __price:__ Indicates the price of the product, typically in a numerical format (e.g., float).
+* __url:__ Stores the URL of the product page for reference and easy navigation.
+* __date:__ Records the date and time when the product data was retrieved or processed.
+* __images:__ Stores a list of image URLs associated with the product, facilitating image retrieval and display.
 
 ### Function description
 
