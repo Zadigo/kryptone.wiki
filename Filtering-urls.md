@@ -2,6 +2,15 @@ Before URLs are added to the urls_to_visit container, they can undergo a filteri
 
 URL filtering, facilitated by classes such as `URLIgnoreTest` and `URLIgnoreRegexTest`, offers a means to refine the scope of a web crawl, ensuring that only pertinent URLs are considered for traversal.
 
+__Gathering__
+
+Urls are gathered and filtered in the following order:
+
+1. `restrict_search_to`: If specified, the urls the urls are gathered on this specific section of the page. When no urls are found in the specific section, all the urls of the page a returned by default
+2. `url_gather_ignore_tests`: Once the urls are collected, the regex ignore tests are applied
+3. Natural filtering is applied on invalid urls, fragments, queries if `ignore_queries` and/or images if `ignore_images` are specified
+4. Finally, `url_rule_tests` which only keeps the urls that match a specific regex pattern
+
 __Implementation__
 
 The filtering mechanism is integrated into the spider's configuration via the `Meta` option `url_ignore_tests`, which accepts a list of filtering rules. These rules, defined using instances of `URLIgnoreTest` or `URLIgnoreRegexTest`, specify criteria for URLs to be excluded from further traversal.
