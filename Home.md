@@ -37,7 +37,7 @@ class MyWebscrapper(SiteCrawler):
     start_url = 'http://example.com'
 ```
 
-__Using Meta.start_urls without a file:__
+__Using `Meta.start_urls` without a file:__
 
 ```python
 from kryptone.base import SiteCrawler
@@ -55,12 +55,12 @@ from kryptone.utils.file_readers import LoadStartUrls
 
 class MyWebscrapper(SiteCrawler):
     class Meta:
-        start_urls = LoadStartUrls()
+        start_urls = LoadStartUrls() # Defaults to loading `start_urls.csv`
 ```
 
 By default, `LoadStartUrls` expects a file named `start_urls.csv`.
 
-## Pre-Crawl Setup
+## Pre-Crawl Setup (`before_start` hook)
 
 The before_start method is a hook provided by the SiteCrawler class in the Kryptone framework. It is designed to execute preparatory steps just before the spider begins visiting a URL. Users can override this method in their custom spider classes to add their own preprocessing steps or to extend the functionality provided by the base class.
 
@@ -75,9 +75,8 @@ class MyWebScraper(SiteCrawler):
     start_url = 'http://example.com'
 
     def before_start(self):
-        # Perform custom preprocessing steps here
-        # Call super().before_start() to execute base class functionality
-        super().before_start()
+        # Custom setup before crawling starts
+        super().before_start() # Ensures base class logic is executed
 ```
 
 The before_start method is executed just before the spider initiates a request to visit a URL. It provides a convenient opportunity for users to perform any necessary setup or preprocessing tasks before the spider starts its crawling process.
@@ -90,11 +89,11 @@ __Example Use Cases__
 
 ## On-page actions
 
-Upon visiting a page, the spider can perform various actions.
+Once the spider lands on a page, it can perform various actions.
 
 ### Post navigation actions
 
-These actions occur immediately after the spider visits a page. Examples include clicking a cookie consent button.
+These actions occur immediately after loading a page (e.g., clicking a cookie consent button).
 
 ```python
 from kryptone.base import BaseCrawler
@@ -106,14 +105,14 @@ class MyWebscrapper(BaseCrawler):
         self.click_consent_button(element_id='button')
 ```
 
-### Before next page actions
+### Before Next Page Actions
 
-Actions executed before navigating to the next page.
+Executed just **before** navigating to the next page.
 
 
 ### Current page actions
 
-These actions are executed on the current page. It will execute logic within this method for every visited page.
+Actions that execute on every visited page.
 
 ```python
 from kryptone.base import SiteCrawler
@@ -128,4 +127,4 @@ class MyWebscrapper(BaseCrawler):
 
 ### Conditional page actions
 
-Conditional page actions can be run using the `current_url` which is an instance of `kryptone.utils.URL`. See [utilities](https://github.com/Zadigo/kryptone/wiki/Utilities#url).
+You can define actions that depend on the current URL, leveraging `kryptone.utils.URL`. See [utilities](https://github.com/Zadigo/kryptone/wiki/Utilities#url).
