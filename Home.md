@@ -91,7 +91,7 @@ These are actions that can be executed at different stages of the crawling proce
 
 The hooks are executed in this specific order: `post_navigation_actions`, `current_page_actions` then `before_next_page_actions`.
 
-### `post_navigation_actions`
+### Post navigation actions
 
 Actions to be executed immediately after loading a page (e.g., clicking a cookie consent button)
 
@@ -110,7 +110,7 @@ class MyWebscrapper(BaseCrawler):
         pass
 ```
 
-### `before_next_page_actions`
+### Before next page actions
 
 Actions to be executed just before navigating to the next page (e.g., clicking a "Next" button) but running checks on the next url to be visited.
 
@@ -128,3 +128,53 @@ class MyWebscrapper(BaseCrawler):
 ### Conditional page actions
 
 You can define actions that depend on the current URL, leveraging `kryptone.utils.URL`. See [utilities](https://github.com/Zadigo/kryptone/wiki/Utilities#url).
+
+
+## Performance monitoring
+
+When the spider is executed in crawl mode, `Meta.crawl` is True, the spider writes a performance file useful for monitoring the performance of the spider. This file is saved in the `media` folder and contains information about the time taken to crawl each URL, the number of requests made, and other relevant metrics.
+
+### Seen urls
+
+Are all the urls that have been seen by the spider on every page that has been visited.
+
+### Visited urls
+
+Are all the urls that have been visited. This is a subset of the seen urls.
+
+## Saving data
+
+The data collected by the spider is saved in JSON format on the `DATA_CONTAINER` attribute of the class.
+
+```python
+import dataclasses
+
+
+@dataclasses.dataclass
+class DataContainer:
+    title: str = None
+    url: str = None
+    content: str = None
+
+
+class ExampleSpider(SiteCrawler):
+    model = DataContainer
+
+    class Meta:
+        start_urls = ['http://example.com']
+
+    def current_page_actions(self, current_url, **kwargs):
+        data = {
+            'title': self.get_title(),
+            'url': current_url,
+            'content': self.get_content()
+        }
+        self.save_data(data)
+
+```
+
+You can save extracted data by calling `save_data(data)` where `data` is a dictionary containing the data you want to save.
+
+You need to define a dataclass object in order to use the `save_data` method. The dataclass object can be defined in the `models.py` file of your project. 
+
+The dataclass should contain the fields you want to save, and the `save_data` method will automatically map the data to the fields
