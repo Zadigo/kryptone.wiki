@@ -142,9 +142,16 @@ Are all the urls that have been seen by the spider on every page that has been v
 
 Are all the urls that have been visited. This is a subset of the seen urls.
 
+## Completion percentage
+
+The completion percentage is calculated based on the number of visited URLs compared to the total number of URLs in the start_urls list. 
+
+This value is accesible via the `calculate_completion_percentage` cached property attribute.
+
 ## Saving data
 
 The data collected by the spider is saved in JSON format on the `DATA_CONTAINER` attribute of the class.
+
 
 ```python
 import dataclasses
@@ -178,3 +185,24 @@ You can save extracted data by calling `save_data(data)` where `data` is a dicti
 You need to define a dataclass object in order to use the `save_data` method. The dataclass object can be defined in the `models.py` file of your project. 
 
 The dataclass should contain the fields you want to save, and the `save_data` method will automatically map the data to the fields
+
+
+## Downloading images and content
+
+The `download_images` method allows you to download images from a given URL and save them in the `media` folder of your project. 
+
+The method takes a list of image URLs and downloads them to the specified directory.
+
+```python
+import dataclasses
+
+class ExampleSpider(SiteCrawler):
+    model = DataContainer
+
+    class Meta:
+        start_urls = ['http://example.com']
+
+    def current_page_actions(self, current_url, **kwargs):
+        urls = ['http://examle.com/image.jpg']
+        self.download_images(urls)
+```
