@@ -56,7 +56,9 @@ By default, `LoadStartUrls` expects a file named `start_urls.csv` or `start_urls
 
 In crawl mode, the spider will add every urls it sees on the current page to the queue. This includes links to other pages, images, and any other URLs present in the HTML content.
 
-This can be altered in various manners:
+Each url is transformed into a `kryptone.utils.URL` object, which provides various methods for manipulating and filtering them. The URL object is then added to the queue for processing.
+
+The manner in which the spider gathers urls can be altered in various manners:
 
 * By using [url filters](https://github.com/Zadigo/kryptone/wiki/Filtering-urls) using ignore tests
 
@@ -204,6 +206,12 @@ You can save extracted data by calling `save_data(data)` where `data` is a dicti
 You need to define a dataclass object in order to use the `save_data` method. The dataclass object can be defined in the `models.py` file of your project. 
 
 The dataclass should contain the fields you want to save, and the `save_data` method will automatically map the data to the fields
+
+### After data save hook
+
+The `def after_data_save` method is a hook that is called after data has been saved.
+
+This allows you to perform additional actions or modifications after the data has been stored.
 
 
 ## Downloading images and content
