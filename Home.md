@@ -52,6 +52,26 @@ class MyWebscrapper(SiteCrawler):
 
 By default, `LoadStartUrls` expects a file named `start_urls.csv` or `start_urls.json` in the project directory. The file should contain a list of URLs to be crawled.
 
+## How urls are added to the queue
+
+In crawl mode, the spider will add every urls it sees on the current page to the queue. This includes links to other pages, images, and any other URLs present in the HTML content.
+
+This can be altered in various manners:
+
+* By using [url filters](https://github.com/Zadigo/kryptone/wiki/Filtering-urls) using ignore tests
+
+However, every url is not necessarily valid to be visited. Therefore, before an url is added to the queue, it goes through a check process and are ignored:
+
+* Urls that are no the same domain as the start url
+* Urls that are empty
+* Urls that are a fragment (e.g., `#section`)
+* Urls that end with "/" which are not the start url
+* If `Meta.ignore_images` is set to True, image URLs are ignored
+* Urls that were already visited (visited urls are stored in the `visited_urls` list)
+* Urls that were already seen (seen urls are stored in the `seen_urls` list)
+
+Urls that succeed these tests are considered valid and then tested by the filters registered in `Meta.url_ignore_tests` through the `run_url_filters` method.
+
 ## Pre-Crawl Setup
 
 ### `setup_class` hook
@@ -152,7 +172,6 @@ This value is accesible via the `calculate_completion_percentage` cached propert
 
 The data collected by the spider is saved in JSON format on the `DATA_CONTAINER` attribute of the class.
 
-
 ```python
 import dataclasses
 
@@ -197,8 +216,6 @@ The method takes a list of image URLs and downloads them to the specified direct
 import dataclasses
 
 class ExampleSpider(SiteCrawler):
-    model = DataContainer
-
     class Meta:
         start_urls = ['http://example.com']
 
@@ -206,3 +223,7 @@ class ExampleSpider(SiteCrawler):
         urls = ['http://examle.com/image.jpg']
         self.download_images(urls)
 ```
+
+## Adding more urls
+
+While in crawl mode, the spider will add every urls it sees on the page. However, in cases where you might need to add a specific set of urls to the currentl list of urls to visit, you can call `add_urls`.
